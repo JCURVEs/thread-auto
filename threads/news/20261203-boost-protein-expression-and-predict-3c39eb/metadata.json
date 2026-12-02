@@ -1,0 +1,16 @@
+{
+  "source": "archive/2026/12월/2026-12-03.md",
+  "source_url": "https://developer.nvidia.com/blog/boost-protein-expression-and-predict-variant-effects-with-codonfm-5b/",
+  "company": "NVIDIA",
+  "title": "CodonFM-5B: 코돈 최적화 및 변이 효과 예측을 위한 오픈소스 RNA 파운데이션 모델 공개",
+  "category": "오픈소스 도구",
+  "importance": 9,
+  "thread_count": 9,
+  "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/codonfm-5b-featured.webp",
+  "created_at": "2026-12-02T21:40:38",
+  "status": "draft",
+  "generator": "thread_generator.py",
+  "review_status": "BLOCKED",
+  "review_blocking_count": 1,
+  "review_warning_count": 0
+}
