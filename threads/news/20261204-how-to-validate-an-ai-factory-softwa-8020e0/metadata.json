@@ -1,0 +1,16 @@
+{
+  "source": "archive/2026/12월/2026-12-04.md",
+  "source_url": "https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/",
+  "company": "NVIDIA",
+  "title": "NVIDIA Mokka 및 DSX Air를 활용한 GPU 하드웨어 없는 AI 팩토리 소프트웨어 스택 검증",
+  "category": "오픈소스 도구",
+  "importance": 8,
+  "thread_count": 9,
+  "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nvidia-mokka-dsx-air.webp",
+  "created_at": "2026-12-04T01:19:11",
+  "status": "draft",
+  "generator": "thread_generator.py",
+  "review_status": "BLOCKED",
+  "review_blocking_count": 1,
+  "review_warning_count": 0
+}
