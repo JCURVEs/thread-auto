@@ -1,0 +1,16 @@
+{
+  "source": "archive/2026/12월/2026-12-09.md",
+  "source_url": "https://claude.com/resources/articles/workload-authorization-grant",
+  "company": "Anthropic",
+  "title": "Anthropic 주도 WAG 표준 공개: AI 에이전트용 OAuth 기반 보안 인증 프로토콜",
+  "category": "API/인프라",
+  "importance": 9,
+  "thread_count": 9,
+  "image_url": "https://claude.com/resources/articles/workload-authorization-grant/opengraph-image/og",
+  "created_at": "2026-12-08T23:39:10",
+  "status": "draft",
+  "generator": "thread_generator.py",
+  "review_status": "READY_FOR_HUMAN_REVIEW",
+  "review_blocking_count": 0,
+  "review_warning_count": 0
+}
