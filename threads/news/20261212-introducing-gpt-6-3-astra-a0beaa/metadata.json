@@ -1,0 +1,16 @@
+{
+  "source": "archive/2026/12월/2026-12-12.md",
+  "source_url": "https://openai.com/index/introducing-gpt-6-3-astra",
+  "company": "OpenAI",
+  "title": "GPT-6.3 Astra 출시: 코딩 및 전문 업무 벤치마크 SOTA 달성, 오디오/모션 인식 지원",
+  "category": "LLM 출시",
+  "importance": 10,
+  "thread_count": 9,
+  "image_url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg",
+  "created_at": "2026-12-12T05:55:36",
+  "status": "draft",
+  "generator": "thread_generator.py",
+  "review_status": "READY_FOR_HUMAN_REVIEW",
+  "review_blocking_count": 0,
+  "review_warning_count": 0
+}
