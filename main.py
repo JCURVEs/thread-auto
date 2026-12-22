@@ -50,7 +50,7 @@ from ai_analyzer import (
 )
 from thread_formatter import print_dry_run, post_to_threads
 from archiver import save_to_archive, save_to_pending, is_duplicate
-from source_registry import calculate_collection_score, get_disabled_sources
+from source_registry import calculate_collection_score, get_disabled_sources, get_source_config
 
 
 # --- Configuration ---
@@ -570,7 +570,8 @@ def process_single_source(source_name: str, rss_url: str, client: dict, model: s
         record_pipeline_stat("source_fetch_failed")
         return 0
 
-    entries = get_entries(feed, count=ENTRIES_PER_SOURCE)
+    entry_limit = max(ENTRIES_PER_SOURCE, get_source_config(source_name).get("entries_per_source", 0))
+    entries = get_entries(feed, count=entry_limit)
     if not entries:
         print(f"⚠️ 새 글이 없습니다.")
         record_pipeline_stat("source_no_entries")

@@ -257,6 +257,7 @@ def save_to_archive(
         "meta_research": "Meta AI",
         "meta_ai": "Meta AI",
         "meta_newsroom": "Meta Newsroom",
+        "meta_newsroom_ko": "Meta Korea",
         "nvidia_technical": "NVIDIA",
         "nvidia_developer_ai": "NVIDIA",
         "nvidia_korea_blog": "NVIDIA Korea",

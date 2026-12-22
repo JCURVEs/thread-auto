@@ -70,6 +70,8 @@ SOURCE_REGISTRY: Dict[str, Dict[str, Any]] = {
     },
     "meta_ai": {
         "url": "https://about.fb.com/news/tag/ai/feed/",
+        "listing_url": "https://about.fb.com/news/tag/ai/",
+        "entries_per_source": 20,
         "name": "Meta AI",
         "group": "frontier_lab",
         "fetch_mode": "rss",
@@ -78,10 +80,22 @@ SOURCE_REGISTRY: Dict[str, Dict[str, Any]] = {
     },
     "meta_newsroom": {
         "url": "https://about.fb.com/feed/",
+        "listing_url": "https://about.fb.com/news/",
+        "entries_per_source": 20,
         "name": "Meta Newsroom",
         "group": "frontier_lab",
         "fetch_mode": "rss",
         "weight": 1.05,
+        "enabled": True,
+    },
+    "meta_newsroom_ko": {
+        "url": "https://about.fb.com/ko/news/feed/",
+        "listing_url": "https://about.fb.com/ko/news/",
+        "entries_per_source": 20,
+        "name": "Meta Korea Newsroom",
+        "group": "frontier_lab",
+        "fetch_mode": "rss",
+        "weight": 1.15,
         "enabled": True,
     },
 

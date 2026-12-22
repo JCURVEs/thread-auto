@@ -259,6 +259,7 @@ def test_company_name_tags(temp_dir):
         "meta_research": "Meta AI",
         "meta_ai": "Meta AI",
         "meta_newsroom": "Meta Newsroom",
+        "meta_newsroom_ko": "Meta Korea",
         "nvidia_technical": "NVIDIA",
         "nvidia_korea_blog": "NVIDIA Korea",
         "amd_rocm": "AMD ROCm",

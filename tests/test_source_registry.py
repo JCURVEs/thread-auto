@@ -25,6 +25,7 @@ def test_enabled_sources_cover_priority_collection_groups():
     assert "google_cloud_ai" in enabled_sources
     assert enabled_sources["meta_ai"] == "https://about.fb.com/news/tag/ai/feed/"
     assert enabled_sources["meta_newsroom"] == "https://about.fb.com/feed/"
+    assert enabled_sources["meta_newsroom_ko"] == "https://about.fb.com/ko/news/feed/"
     assert "meta_research" not in enabled_sources
     assert "amd_rocm" not in enabled_sources
     assert "azure_ai" not in enabled_sources
@@ -59,11 +60,13 @@ def test_registry_records_unstable_requested_sources_without_enabling_them():
 def test_meta_sources_use_current_official_rss_feeds():
     """Meta AI와 Newsroom은 현재 발행되는 공식 RSS를 사용해야 함."""
 
-    for source_name in ("meta_ai", "meta_newsroom"):
+    for source_name in ("meta_ai", "meta_newsroom", "meta_newsroom_ko"):
         config = SOURCE_REGISTRY[source_name]
         assert config["enabled"] is True
         assert config["fetch_mode"] == "rss"
         assert config["url"].startswith("https://about.fb.com/")
+        assert config["listing_url"].startswith("https://about.fb.com/")
+        assert config["entries_per_source"] >= 20
 
     assert SOURCE_REGISTRY["meta_research"]["enabled"] is False
 

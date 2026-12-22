@@ -7,8 +7,9 @@ Focused on breakthrough AI tech, new models, and research papers.
 
 from typing import List, Dict, Any, Optional
 from datetime import datetime, timezone
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit, urlunsplit
 from functools import lru_cache
+import re
 import feedparser
 from article_dates import page_published_date, parse_date
 
@@ -128,6 +129,9 @@ def fetch_feed_or_scrape(source_name: str, url: str) -> Optional[Any]:
     if fetch_mode == "html_listing":
         return fetch_listing_page(source_name, url)
 
+    if source_name in {"meta_ai", "meta_newsroom", "meta_newsroom_ko"}:
+        return fetch_meta_newsroom(source_name, url)
+
     # Default: use RSS feed
     feed = fetch_feed(url)
     filtered_feed = filter_feed_entries(source_name, feed)
@@ -146,6 +150,77 @@ def make_mock_feed(entries: List[Dict[str, Any]]) -> Any:
             self.bozo = False
 
     return MockFeed(entries)
+
+
+def _meta_article_url(value: str, base_url: str) -> str:
+    """Accept only official article URLs; discard AMP and tracking variants."""
+    try:
+        parts = urlsplit(urljoin(base_url, value))
+        valid_host = parts.hostname == "about.fb.com" and not parts.username and not parts.port
+    except ValueError:
+        return ""
+    if not valid_host:
+        return ""
+    if parts.scheme not in {"http", "https"}:
+        return ""
+    if not re.fullmatch(r"/(?:ko/)?news/\d{4}/\d{2}/[^/]+/?", parts.path):
+        return ""
+    return urlunsplit(("https", "about.fb.com", parts.path.rstrip("/") + "/", "", ""))
+
+
+def fetch_meta_newsroom(source_name: str, url: str) -> Optional[Any]:
+    """Merge RSS with dated newsroom cards, including Korean-only launches."""
+    from bs4 import BeautifulSoup
+    import requests
+
+    config = get_source_config(source_name)
+    listing_url = config["listing_url"]
+    entries = {}
+
+    def add_entry(entry):
+        link = _meta_article_url(str(entry.get("link", "")), listing_url)
+        published = parse_date(entry.get("published"))
+        title = str(entry.get("title", "")).strip()
+        if not link or not published or not title:
+            return
+        existing = entries.get(link)
+        if existing:
+            # A later update or duplicate card must not make an old story new.
+            published = min(published, parse_date(existing["published"]))
+        else:
+            entries[link] = dict(entry, link=link, title=title)
+        entries[link]["published"] = published.isoformat()
+
+    feed = fetch_feed(url)
+    for entry in getattr(feed, "entries", []):
+        add_entry(entry)
+
+    try:
+        response = requests.get(
+            listing_url,
+            headers={"User-Agent": "Thread-Auto/2.0 (+https://github.com/JCURVEs/thread-auto)"},
+            timeout=15,
+        )
+        response.raise_for_status()
+        soup = BeautifulSoup(response.content, "html.parser")
+        for card in soup.select("article"):
+            anchor = card.select_one(".entry-title a[href], h2 a[href], h3 a[href]")
+            published_tag = card.select_one("time.published[datetime], time[pubdate][datetime]")
+            if not anchor or not published_tag:
+                continue
+            description = card.select_one(".entry-summary, .entry-content, p")
+            title = anchor.get_text(" ", strip=True)
+            add_entry({
+                "title": title,
+                "link": anchor["href"],
+                "published": published_tag["datetime"],
+                "summary": description.get_text(" ", strip=True) if description else title,
+            })
+    except Exception as error:
+        print(f"Meta newsroom listing unavailable ({source_name}): {error}")
+
+    ordered = sorted(entries.values(), key=lambda entry: parse_date(entry["published"]), reverse=True)
+    return make_mock_feed(ordered) if ordered else None
 
 
 def fetch_claude_announcements(url: str, limit: int = 15) -> Optional[Any]:
