@@ -1,0 +1,16 @@
+{
+  "source": "archive/2026/12월/2026-12-18.md",
+  "source_url": "https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/",
+  "company": "NVIDIA",
+  "title": "CUDA CCCL에 가변 정밀도 부동소수점 타입 및 분석 도구 추가",
+  "category": "오픈소스 도구",
+  "importance": 8,
+  "thread_count": 9,
+  "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/cccl-floating-point-featured.webp",
+  "created_at": "2026-12-18T05:31:15",
+  "status": "draft",
+  "generator": "thread_generator.py",
+  "review_status": "BLOCKED",
+  "review_blocking_count": 1,
+  "review_warning_count": 0
+}
