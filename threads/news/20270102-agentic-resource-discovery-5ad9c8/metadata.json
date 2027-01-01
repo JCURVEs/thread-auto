@@ -1,0 +1,16 @@
+{
+  "source": "archive/2027/01월/2027-01-02.md",
+  "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+  "company": "Hugging Face",
+  "title": "ARD 1.0 및 OKF 프로토콜 공개와 오픈 데이터 검색 서비스 Banyan 출시",
+  "category": "에이전트/자동화",
+  "importance": 8,
+  "thread_count": 9,
+  "image_url": "https://huggingface.co/blog/assets/agentic-resource-discovery/thumbnail.gif",
+  "created_at": "2027-01-01T22:17:22",
+  "status": "draft",
+  "generator": "thread_generator.py",
+  "review_status": "READY_FOR_HUMAN_REVIEW",
+  "review_blocking_count": 0,
+  "review_warning_count": 0
+}
